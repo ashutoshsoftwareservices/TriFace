@@ -879,9 +879,30 @@ a {
   font-size: 0.85rem;
 }
 
+.footer-credit {
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.footer-credit a {
+  color: var(--sand);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.25s var(--ease);
+}
+
+.footer-credit a:hover {
+  color: var(--white);
+}
+
 /* ---------- Doctor profile page ---------- */
 .profile-hero {
-  padding: calc(var(--nav-h) + 3rem) 0 3.5rem;
+  padding: calc(var(--nav-h) + 3rem) 0 4.25rem;
   background:
     linear-gradient(160deg, rgba(12, 26, 31, 0.88), rgba(21, 78, 74, 0.85)),
     linear-gradient(135deg, #0c1a1f, #1f6b66);
@@ -958,6 +979,13 @@ a {
   margin: 0 0 1.35rem;
 }
 
+.profile-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.25rem;
+}
+
 .profile-social {
   display: flex;
   flex-wrap: wrap;
@@ -983,11 +1011,74 @@ a {
   border-color: var(--sand);
 }
 
+/* ---------- Quick Highlights Strip ---------- */
+.profile-highlights {
+  position: relative;
+  z-index: 2;
+  margin-top: -2rem;
+}
+
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.highlight-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--teal);
+  padding: 1.15rem 1.25rem;
+  box-shadow: 0 14px 36px rgba(12, 26, 31, 0.07);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.highlight-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 44px rgba(12, 26, 31, 0.11);
+}
+
+.highlight-card .hl-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--teal-soft);
+  color: var(--teal-deep);
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  margin-bottom: 0.65rem;
+}
+
+.highlight-card .hl-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+
+.highlight-card .hl-value {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+/* ---------- Profile Body & Cards ---------- */
 .profile-body {
   display: grid;
   grid-template-columns: 1.5fr 0.85fr;
   gap: 2.5rem;
-  padding: 4rem 0 5rem;
+  padding: 3.5rem 0 4.5rem;
+}
+
+.profile-story,
+.profile-side {
+  min-width: 0;
 }
 
 .profile-story h2,
@@ -1001,6 +1092,35 @@ a {
   color: var(--muted);
   margin: 0 0 1.1rem;
   font-size: 1.02rem;
+}
+
+.profile-story .profile-lead {
+  font-size: 1.12rem;
+  color: var(--ink-soft);
+  font-weight: 500;
+  line-height: 1.7;
+  padding-left: 1.1rem;
+  border-left: 3px solid var(--sand);
+  margin-bottom: 1.45rem;
+}
+
+.profile-section-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 1.75rem 1.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.profile-section-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.15rem;
+}
+
+.profile-section-card h2 i {
+  font-size: 1.25rem;
+  color: var(--teal);
 }
 
 .interest-list {
@@ -1019,6 +1139,107 @@ a {
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--ink-soft);
+}
+
+.interest-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.7rem;
+}
+
+.interest-grid li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1rem;
+  background: var(--mist);
+  border: 1px solid var(--line);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  transition: border-color 0.25s var(--ease), background 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.interest-grid li i {
+  color: var(--teal);
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.interest-grid li:hover {
+  background: var(--white);
+  border-color: var(--teal);
+  transform: translateX(3px);
+}
+
+/* ---------- Academic Timeline ---------- */
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 0.45rem;
+  bottom: 0.45rem;
+  width: 2px;
+  background: var(--teal-soft);
+}
+
+.timeline li {
+  position: relative;
+  padding-left: 1.85rem;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.42rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--teal);
+  border: 2px solid var(--white);
+  box-shadow: 0 0 0 2px var(--teal-soft);
+}
+
+.timeline .tl-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 0.2rem;
+}
+
+.timeline .tl-title {
+  margin: 0 0 0.2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.timeline .tl-meta {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ---------- Sidebar ---------- */
+.profile-side-sticky {
+  position: sticky;
+  top: calc(var(--nav-h) + 1.5rem);
 }
 
 .side-block {
@@ -1077,6 +1298,100 @@ a {
   color: rgba(255, 255, 255, 0.9);
 }
 
+.consult-cta-box {
+  background: linear-gradient(155deg, var(--teal-deep), var(--ink));
+  color: var(--white);
+  padding: 1.5rem;
+  margin-top: 1.15rem;
+}
+
+.consult-cta-box h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  margin: 0 0 0.4rem;
+  color: var(--white);
+}
+
+.consult-cta-box p {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0 0 1.1rem;
+}
+
+.consult-cta-box .btn-tf-light {
+  width: 100%;
+}
+
+/* ---------- Other Surgeons Switcher ---------- */
+.other-surgeons {
+  background: var(--pearl);
+  padding: 4rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.other-surgeons-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.mini-doc-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--white);
+  padding: 1rem;
+  border: 1px solid var(--line);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+
+.mini-doc-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--teal);
+  box-shadow: 0 14px 32px rgba(12, 26, 31, 0.08);
+}
+
+.mini-doc-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: linear-gradient(150deg, var(--teal-soft), var(--ink-soft));
+  position: relative;
+}
+
+.mini-doc-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.mini-doc-avatar span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--white);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.mini-doc-info h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  margin: 0 0 0.15rem;
+  line-height: 1.2;
+}
+
+.mini-doc-info p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
 /* ---------- Reveal on scroll ---------- */
 .reveal {
   opacity: 0;
@@ -1129,6 +1444,18 @@ a {
   .profile-photo-wrap {
     max-width: 260px;
   }
+
+  .highlights-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .other-surgeons-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-side-sticky {
+    position: static;
+  }
 }
 
 @media (max-width: 720px) {
@@ -1174,7 +1501,9 @@ a {
   }
 
   .services-grid,
-  .why-grid {
+  .why-grid,
+  .highlights-grid,
+  .interest-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1189,5 +1518,13 @@ a {
   .doctor-footer {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .profile-highlights {
+    margin-top: 1.25rem;
+  }
+
+  .profile-section-card {
+    padding: 1.35rem 1.25rem;
   }
 }
