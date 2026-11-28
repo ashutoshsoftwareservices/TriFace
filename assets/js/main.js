@@ -29,6 +29,164 @@
     });
   }
 
+  /* ---------- Smart Video Playback: Desktop Hover / Sequential vs. Mobile Viewport ---------- */
+  const videoCards = Array.from(document.querySelectorAll("#about-videos-showcase .about-video-card"));
+  if (videoCards.length) {
+    const items = videoCards
+      .map((card, index) => ({
+        index,
+        card,
+        video: card.querySelector("video")
+      }))
+      .filter((item) => Boolean(item.video));
+
+    const mobileQuery = window.matchMedia("(max-width: 720px), (hover: none) and (pointer: coarse)");
+    let currentSeqIndex = 0;
+    let hoveredIndex = null;
+    let visibleRatios = new Map();
+    let manualOverrideVideo = null;
+
+    const setActiveCard = (activeIdx) => {
+      items.forEach(({ index, card }) => {
+        card.classList.toggle("is-active", index === activeIdx);
+      });
+    };
+
+    const tryPlay = (video) => {
+      if (!video) return;
+      video.muted = true;
+      const promise = video.play();
+      if (promise && typeof promise.catch === "function") {
+        promise.catch(() => {});
+      }
+    };
+
+    const playOnly = (targetItem) => {
+      items.forEach((item) => {
+        if (!item.video) return;
+        if (targetItem && item.index === targetItem.index) {
+          setActiveCard(item.index);
+          if (item.video.paused) {
+            tryPlay(item.video);
+          }
+        } else if (!item.video.paused) {
+          item.video.pause();
+        }
+      });
+      if (!targetItem) {
+        setActiveCard(null);
+      }
+    };
+
+    const pickMostVisibleVideo = () => {
+      let bestItem = null;
+      let bestRatio = 0.25;
+      visibleRatios.forEach((ratio, idx) => {
+        if (ratio > bestRatio) {
+          bestRatio = ratio;
+          bestItem = items[idx] || null;
+        }
+      });
+      return bestItem;
+    };
+
+    const syncPlaybackMode = () => {
+      if (manualOverrideVideo) return;
+
+      if (mobileQuery.matches) {
+        playOnly(pickMostVisibleVideo());
+      } else if (hoveredIndex !== null) {
+        playOnly(items[hoveredIndex] || null);
+      } else {
+        playOnly(items[currentSeqIndex] || items[0]);
+      }
+    };
+
+    items.forEach((item) => {
+      const { index, card, video } = item;
+
+      video.addEventListener("loadedmetadata", () => {
+        syncPlaybackMode();
+      });
+
+      video.addEventListener("ended", () => {
+        if (manualOverrideVideo === video) {
+          manualOverrideVideo = null;
+        }
+        if (mobileQuery.matches) {
+          video.currentTime = 0;
+          syncPlaybackMode();
+        } else if (hoveredIndex === null) {
+          currentSeqIndex = (index + 1) % items.length;
+          video.currentTime = 0;
+          syncPlaybackMode();
+        } else {
+          video.currentTime = 0;
+          tryPlay(video);
+        }
+      });
+
+      card.addEventListener("mouseenter", () => {
+        if (mobileQuery.matches) return;
+        manualOverrideVideo = null;
+        hoveredIndex = index;
+        syncPlaybackMode();
+      });
+
+      card.addEventListener("mouseleave", () => {
+        if (mobileQuery.matches) return;
+        if (hoveredIndex === index) {
+          hoveredIndex = null;
+          syncPlaybackMode();
+        }
+      });
+
+      video.addEventListener("play", () => {
+        items.forEach((other) => {
+          if (other.video && other.video !== video && !other.video.paused) {
+            other.video.pause();
+          }
+        });
+        setActiveCard(index);
+      });
+
+      video.addEventListener("pause", () => {
+        if (!video.ended && hoveredIndex !== index) {
+          manualOverrideVideo = video;
+        }
+      });
+    });
+
+    if ("IntersectionObserver" in window) {
+      const vidObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const idx = Number(entry.target.dataset.videoIndex);
+            if (Number.isNaN(idx)) return;
+            visibleRatios.set(idx, entry.isIntersecting ? entry.intersectionRatio : 0);
+          });
+          if (mobileQuery.matches) {
+            manualOverrideVideo = null;
+            syncPlaybackMode();
+          }
+        },
+        { threshold: [0, 0.25, 0.5, 0.75] }
+      );
+
+      items.forEach(({ card }) => vidObserver.observe(card));
+    }
+
+    if (typeof mobileQuery.addEventListener === "function") {
+      mobileQuery.addEventListener("change", () => {
+        manualOverrideVideo = null;
+        syncPlaybackMode();
+      });
+    }
+
+    window.addEventListener("load", syncPlaybackMode, { once: true });
+    syncPlaybackMode();
+  }
+
   /* ---------- Reveal on scroll ---------- */
   const reveals = document.querySelectorAll(".reveal");
   if (reveals.length && "IntersectionObserver" in window) {
@@ -93,7 +251,6 @@
 
       isAnimating = true;
 
-      // Ensure cards are already revealed before FLIP transform runs
       const firstRects = new Map();
       cards.forEach((card) => {
         card.classList.add("is-visible");
@@ -101,10 +258,8 @@
         firstRects.set(card, card.getBoundingClientRect());
       });
 
-      // Apply new DOM order
       nextOrder.forEach((card) => doctorsGrid.appendChild(card));
 
-      // Invert positions
       nextOrder.forEach((card) => {
         const first = firstRects.get(card);
         const last = card.getBoundingClientRect();
@@ -117,7 +272,6 @@
 
       doctorsGrid.getBoundingClientRect();
 
-      // Play smooth glide to new positions
       requestAnimationFrame(() => {
         nextOrder.forEach((card) => {
           card.style.transition = "transform 0.75s cubic-bezier(0.22, 1, 0.36, 1)";
@@ -134,7 +288,6 @@
       });
     };
 
-    // Randomize once on page load
     shuffleDoctors(false);
 
     doctorsGrid.addEventListener("mouseenter", () => { isPaused = true; });
