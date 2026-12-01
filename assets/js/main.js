@@ -209,7 +209,7 @@
     reveals.forEach((el) => el.classList.add("is-visible"));
   }
 
-  /* ---------- Automatic random shuffle for the 4 doctor cards ---------- */
+  /* ---------- Automatic random shuffle for the 4 doctor cards every 20 seconds ---------- */
   const doctorsGrid = document.querySelector(".doctors-grid");
   if (doctorsGrid) {
     const getCards = () => Array.from(doctorsGrid.querySelectorAll(".doctor-tile"));
@@ -299,10 +299,10 @@
       if (!isPaused && !document.hidden) {
         shuffleDoctors(true);
       }
-    }, 7000);
+    }, 20000);
   }
 
-  /* ---------- Pre-select preferred surgeon from ?doctor= URL param ---------- */
+  /* ---------- Pre-select preferred surgeon/collaborator from ?doctor= URL param ---------- */
   const form = document.getElementById("contact-form");
   if (form) {
     const params = new URLSearchParams(window.location.search);
@@ -319,7 +319,7 @@
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      alert("Thank you. Your enquiry has been noted. Please update the form handler / WhatsApp number when contact details are ready.");
+      alert("Thank you. Your enquiry has been noted.");
       form.reset();
     });
   }
