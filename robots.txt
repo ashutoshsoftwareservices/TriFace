@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://triface.co.in/sitemap.xml
